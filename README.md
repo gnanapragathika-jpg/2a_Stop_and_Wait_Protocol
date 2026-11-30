@@ -49,3 +49,7 @@ while True:
 ## 2.server
 
 <img width="1468" height="196" alt="image" src="https://github.com/user-attachments/assets/de060dc2-deaa-4182-b394-4a07ff644366" />
+
+## Result
+
+Thus, python program to perform stop and wait protocol was successfully executed.
