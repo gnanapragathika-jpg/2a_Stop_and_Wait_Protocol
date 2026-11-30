@@ -8,48 +8,44 @@ To write a python program to perform stop and wait protocol
 4. To send frames to server from the client side.
 5. If your frames reach the server it will send ACK signal to client
 6. Stop the Program
-## PROGRAM
-CLIENT
+
+## Program
+
+## client
 ```
-client.send(msg.encode())  
-
-if msg.lower() == 'exit':  
-    print("Connection closed by client")
-    client.close()
-    break
-
-try:
-    ack = client.recv(1024).decode()
-    if ack == "ACK":
-        print(f"Server acknowledged: {ack}")
-except socket.timeout:
-    print("No ACK received, retransmitting...")
-    continue
-
-    client
-
-    import socket
-
-```
-
-SERVER
-```
-
-if data:
-    print(f"Received: {data}")
-    conn.send("ACK".encode())
-
-    if data.lower() == 'exit':  
-        print("stop and wait completed")
-        conn.close()
+import socket 
+s=socket.socket() 
+s.bind(('localhost',8000))
+s.listen(5) 
+c,addr=s.accept() 
+while True: 
+    i=input("Enter a data: ") 
+    c.send(i.encode()) 
+    ack=c.recv(1024).decode() 
+    if ack: 
+        print(ack) 
+        continue 
+    else: 
+        c.close() 
         break
-````
+```
 
-## OUTPUT
+## server
+```
+import socket 
+s=socket.socket() 
+s.connect(('localhost',8000)) 
+while True: 
+    print(s.recv(1024).decode()) 
+    s.send("Acknowledgement Recived".encode())
+```
 
-https://github.com/gnanapragathika-jpg/2a_Stop_and_Wait_Protocol/blob/main/Screenshot%202026-03-14%20092013.png
+## Output
 
-https://github.com/gnanapragathika-jpg/2a_Stop_and_Wait_Protocol/blob/main/Screenshot%202026-03-14%20092033.png
+## 1.client
 
-## RESULT
-Thus, python program to perform stop and wait protocol was successfully executed.
+<img width="1403" height="292" alt="image" src="https://github.com/user-attachments/assets/f042bc87-6ae7-446a-a995-942eac5ef49d" />
+
+## 2.server
+
+<img width="1468" height="196" alt="image" src="https://github.com/user-attachments/assets/de060dc2-deaa-4182-b394-4a07ff644366" />
